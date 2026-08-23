@@ -1,12 +1,15 @@
 import WDK from "@tetherto/wdk";
-import WalletManagerEvm from "@tetherto/wdk-wallet-evm";
+import WalletManagerEvmErc4337 from "@tetherto/wdk-wallet-evm-erc-4337";
 
 // MVP hackathon: seed guardada en localStorage cifrada con una passphrase simple.
 // TODO producción: usar WDK Secret Manager en vez de localStorage.
 const STORAGE_KEY = "peekdeck_wdk_seed";
 
-const EVM_RPC_URL =
-    process.env.NEXT_PUBLIC_EVM_RPC_URL ?? "https://sepolia-rollup.arbitrum.io/rpc";
+const EVM_RPC_URL = process.env.NEXT_PUBLIC_EVM_RPC_URL ?? "https://rpc.sepolia.org";
+const BUNDLER_URL = process.env.NEXT_PUBLIC_BUNDLER_URL ?? "https://api.pimlico.io/v2/sepolia/rpc?apikey=YOUR_API_KEY";
+const PAYMASTER_URL = process.env.NEXT_PUBLIC_PAYMASTER_URL ?? "https://api.pimlico.io/v2/sepolia/rpc?apikey=YOUR_API_KEY";
+const PAYMASTER_ADDRESS = process.env.NEXT_PUBLIC_PAYMASTER_ADDRESS ?? "0x00000000000000392742913e20e6f685c2c7f4bb"; // example generic paymaster address
+const USDC_CONTRACT = process.env.NEXT_PUBLIC_USDC_CONTRACT ?? "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"; // Sepolia USDC
 
 export function getOrCreateSeedPhrase(): string {
     if (typeof window === "undefined") throw new Error("Solo disponible en el browser");
@@ -32,8 +35,16 @@ export function clearWallet(): void {
 export async function initWdk() {
     const seedPhrase = getOrCreateSeedPhrase();
 
-    const wdk = new WDK(seedPhrase).registerWallet("evm", WalletManagerEvm, {
+    const wdk = new WDK(seedPhrase).registerWallet("evm", WalletManagerEvmErc4337, {
+        chainId: 11155111, // Ethereum Sepolia
         provider: EVM_RPC_URL,
+        bundlerUrl: BUNDLER_URL,
+        safeModulesVersion: "0.3.0",
+        paymasterUrl: PAYMASTER_URL,
+        paymasterAddress: PAYMASTER_ADDRESS,
+        paymasterToken: {
+            address: USDC_CONTRACT,
+        },
     });
 
     const account = await wdk.getAccount("evm", 0);
