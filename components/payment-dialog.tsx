@@ -12,11 +12,12 @@ type PaymentDialogProps = {
   deck: Deck | null;
   copy: CopyText;
   onClose: () => void;
+  onUnlocked: (deckId: string) => void;
 };
 
 type Status = "idle" | "sending" | "confirmed" | "error";
 
-export function PaymentDialog({ deck, copy, onClose }: PaymentDialogProps) {
+export function PaymentDialog({ deck, copy, onClose, onUnlocked }: PaymentDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -55,6 +56,7 @@ export function PaymentDialog({ deck, copy, onClose }: PaymentDialogProps) {
       const { hash } = await sendUsdcPayment(account, toAddress, deck.price.toFixed(2));
       setTxHash(hash);
       setStatus("confirmed");
+      onUnlocked(deck.id);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "No se pudo completar el pago");
       setStatus("error");

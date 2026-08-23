@@ -9,11 +9,12 @@ type DeckCardProps = {
   deck: Deck;
   copy: CopyText;
   onPurchase: (deck: Deck) => void;
+  unlocked?: boolean;
 };
 
-export function DeckCard({ deck, copy, onPurchase }: DeckCardProps) {
+export function DeckCard({ deck, copy, onPurchase, unlocked = false }: DeckCardProps) {
   const [copied, setCopied] = useState(false);
-  const isPremium = typeof deck.price === "number";
+  const isPremium = typeof deck.price === "number" && !unlocked;
 
   async function handleAction() {
     if (isPremium) {

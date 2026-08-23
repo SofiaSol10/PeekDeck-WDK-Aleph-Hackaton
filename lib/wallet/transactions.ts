@@ -4,7 +4,7 @@ const USDC_CONTRACT =
     process.env.NEXT_PUBLIC_USDC_CONTRACT ?? "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4";
 
 type WdkEvmAccount = {
-    getBalance: (opts?: { tokenAddress?: string }) => Promise<string>;
+    getBalance: (opts?: { tokenAddress?: string }) => Promise<bigint>;
     sendTransaction: (opts: {
         to: string;
         tokenAddress?: string;
@@ -12,7 +12,7 @@ type WdkEvmAccount = {
     }) => Promise<{ hash: string }>;
 };
 
-export async function getUsdcBalance(account: WdkEvmAccount): Promise<string> {
+export async function getUsdcBalance(account: WdkEvmAccount): Promise<bigint> {
     return account.getBalance({ tokenAddress: USDC_CONTRACT });
 }
 

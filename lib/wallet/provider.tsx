@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, ReactNode } from "react";
-import { initWdk, clearWallet, hasWallet } from "./connect";
-import { getUsdcBalance } from "./transactions";
+import { initWdk, hasWallet } from "@/lib/wallet/connect";
+import { getUsdcBalance } from "@/lib/wallet/transactions";
 
 type WalletContextType = {
     address: string | null;
@@ -28,15 +28,19 @@ export function WalletProvider({ children }: { children: ReactNode }) {
             const { account: acc, address: addr } = await initWdk();
             setAccount(acc);
             setAddress(addr);
-            const bal = await getUsdcBalance(acc);
-            setBalance(bal);
+            const rawBal = await getUsdcBalance(acc);
+            // USDC has 6 decimals: convert bigint raw units → human-readable string
+            const usdc = Number(rawBal) / 1_000_000;
+            setBalance(usdc.toFixed(2));
         } finally {
             setIsConnecting(false);
         }
     }, []);
 
     const disconnect = useCallback(() => {
-        clearWallet();
+        // Solo cierra la sesión en memoria; NO borra la seed guardada.
+        // Borrar la seed = perder la wallet para siempre, eso solo debe pasar
+        // con una acción explícita de "olvidar wallet", nunca con un click normal.
         setAddress(null);
         setBalance(null);
         setAccount(null);

@@ -10,11 +10,12 @@ type DeckCarouselProps = {
   category: GameCategory;
   copy: CopyText;
   onPurchase: (deck: Deck) => void;
+  unlockedDeckIds: Set<string>;
   selected: boolean;
   onToggle: () => void;
 };
 
-export function DeckCarousel({ category, copy, onPurchase, selected, onToggle }: DeckCarouselProps) {
+export function DeckCarousel({ category, copy, onPurchase, unlockedDeckIds, selected, onToggle }: DeckCarouselProps) {
   const railRef = useRef<HTMLDivElement>(null);
 
   function scroll(direction: number) {
@@ -46,7 +47,7 @@ export function DeckCarousel({ category, copy, onPurchase, selected, onToggle }:
         </div>
       </header>
       <div ref={railRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {category.decks.map((deck) => <DeckCard key={deck.id} deck={deck} copy={copy} onPurchase={onPurchase} />)}
+        {category.decks.map((deck) => <DeckCard key={deck.id} deck={deck} copy={copy} onPurchase={onPurchase} unlocked={unlockedDeckIds.has(deck.id)} />)}
       </div>
     </section>
   );
