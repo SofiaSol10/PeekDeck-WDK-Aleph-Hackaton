@@ -4,6 +4,7 @@ export type Deck = {
   id: string;
   name: string;
   creator: string;
+  creatorWallet?: string; // address real para pagos on-chain (solo mazos premium)
   format: string;
   wins: number;
   cards: number;
@@ -39,6 +40,7 @@ export const gameCategories: GameCategory[] = [
         id: "mewtwo-gardevoir",
         name: "Mewtwo & Gardevoir",
         creator: "LunaTCG",
+        creatorWallet: "0x0b808a91421Aba1434a6D7f2b8C7A097681c1f85", // wallet de prueba (MetaMask)
         format: "Standard",
         wins: 74,
         cards: 20,
@@ -75,6 +77,7 @@ export const gameCategories: GameCategory[] = [
         id: "reno-warrior",
         name: "Reno Warrior",
         creator: "0xE81B...2A10",
+        creatorWallet: "0x293B8f461B82050337FD030D764b947298171b46", // wallet de prueba (MetaMask)
         format: "Wild",
         wins: 66,
         cards: 30,
@@ -111,6 +114,7 @@ export const gameCategories: GameCategory[] = [
         id: "golgari-midrange",
         name: "Golgari Midrange",
         creator: "0xFF04...118B",
+        creatorWallet: "0xF0aF4fdfDC5d0C6fE93b6aad3Ca5a6B431c589ef", // wallet de prueba (MetaMask)
         format: "Standard BO3",
         wins: 72,
         cards: 60,
