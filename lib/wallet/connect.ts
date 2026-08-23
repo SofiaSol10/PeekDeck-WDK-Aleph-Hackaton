@@ -9,7 +9,7 @@ const EVM_RPC_URL = process.env.NEXT_PUBLIC_EVM_RPC_URL ?? "https://rpc.sepolia.
 const BUNDLER_URL = process.env.NEXT_PUBLIC_BUNDLER_URL ?? "https://api.pimlico.io/v2/sepolia/rpc?apikey=YOUR_API_KEY";
 const PAYMASTER_URL = process.env.NEXT_PUBLIC_PAYMASTER_URL ?? "https://api.pimlico.io/v2/sepolia/rpc?apikey=YOUR_API_KEY";
 const PAYMASTER_ADDRESS = process.env.NEXT_PUBLIC_PAYMASTER_ADDRESS ?? "0x00000000000000392742913e20e6f685c2c7f4bb"; // example generic paymaster address
-const USDC_CONTRACT = process.env.NEXT_PUBLIC_USDC_CONTRACT ?? "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"; // Sepolia USDC
+const USDT_CONTRACT = process.env.NEXT_PUBLIC_USDT_CONTRACT ?? "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06"; // Sepolia USDT (Mock token)
 
 export function getOrCreateSeedPhrase(): string {
     if (typeof window === "undefined") throw new Error("Solo disponible en el browser");
@@ -43,7 +43,7 @@ export async function initWdk() {
         paymasterUrl: PAYMASTER_URL,
         paymasterAddress: PAYMASTER_ADDRESS,
         paymasterToken: {
-            address: USDC_CONTRACT,
+            address: USDT_CONTRACT,
         },
     });
 

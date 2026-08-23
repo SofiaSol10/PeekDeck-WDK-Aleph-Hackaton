@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Deck } from "@/lib/decks";
 import type { Copy as CopyText } from "@/lib/translations";
 import { useWallet } from "@/lib/wallet/provider";
-import { sendUsdcPayment } from "@/lib/wallet/transactions";
+import { sendUsdtPayment } from "@/lib/wallet/transactions";
 import { truncateAddress } from "@/lib/wallet/utils";
 
 type PaymentDialogProps = {
@@ -53,7 +53,7 @@ export function PaymentDialog({ deck, copy, onClose, onUnlocked }: PaymentDialog
     setErrorMsg(null);
 
     try {
-      const { hash } = await sendUsdcPayment(account, toAddress, deck.price.toFixed(2));
+      const { hash } = await sendUsdtPayment(account, toAddress, deck.price.toFixed(2));
       setTxHash(hash);
       setStatus("confirmed");
       onUnlocked(deck.id);
@@ -85,7 +85,7 @@ export function PaymentDialog({ deck, copy, onClose, onUnlocked }: PaymentDialog
       <div className="flex flex-col gap-6 p-6">
         <header className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <span className="w-fit rounded-full bg-primary/15 px-3 py-1 font-mono text-xs font-bold text-primary">${deck.price?.toFixed(2)} USDC</span>
+            <span className="w-fit rounded-full bg-primary/15 px-3 py-1 font-mono text-xs font-bold text-primary">${deck.price?.toFixed(2)} USDT</span>
             <h2 id="payment-title" className="text-xl font-bold">{confirmed ? copy.confirmed : copy.paymentTitle}</h2>
           </div>
           <button type="button" onClick={resetAndClose} className="flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" aria-label={copy.close}>
@@ -124,7 +124,7 @@ export function PaymentDialog({ deck, copy, onClose, onUnlocked }: PaymentDialog
             {status === "error" ? (
               <p className="text-xs leading-5 text-destructive">{errorMsg}</p>
             ) : (
-              <p className="text-xs leading-5 text-muted-foreground">Pago on-chain en USDC. Se te pedirá confirmar la transacción.</p>
+              <p className="text-xs leading-5 text-muted-foreground">Pago on-chain en USDT. Se te pedirá confirmar la transacción.</p>
             )}
           </div>
         )}

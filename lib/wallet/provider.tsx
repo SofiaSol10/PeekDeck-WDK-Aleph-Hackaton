@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useState, ReactNode } from "react";
 import { initWdk, hasWallet } from "@/lib/wallet/connect";
-import { getUsdcBalance } from "@/lib/wallet/transactions";
+import { getUsdtBalance } from "@/lib/wallet/transactions";
 
 type WalletContextType = {
     address: string | null;
@@ -28,10 +28,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
             const { account: acc, address: addr } = await initWdk();
             setAccount(acc);
             setAddress(addr);
-            const rawBal = await getUsdcBalance(acc);
-            // USDC has 6 decimals: convert bigint raw units → human-readable string
-            const usdc = Number(rawBal) / 1_000_000;
-            setBalance(usdc.toFixed(2));
+            const rawBal = await getUsdtBalance(acc);
+            // USDT has 6 decimals: convert bigint raw units → human-readable string
+            const usdt = Number(rawBal) / 1_000_000;
+            setBalance(usdt.toFixed(2));
         } finally {
             setIsConnecting(false);
         }

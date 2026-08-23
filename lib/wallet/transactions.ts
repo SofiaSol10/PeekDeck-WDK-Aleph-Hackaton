@@ -1,7 +1,7 @@
-// Dirección del contrato USDC en la red configurada (Ethereum Sepolia por defecto).
-// TODO: reemplazar por la dirección real de USDC en la red que uses.
-const USDC_CONTRACT =
-    process.env.NEXT_PUBLIC_USDC_CONTRACT ?? "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238";
+// Dirección del contrato USDT en la red configurada (Ethereum Sepolia por defecto).
+// TODO: reemplazar por la dirección real de USDT en la red que uses.
+const USDT_CONTRACT =
+    process.env.NEXT_PUBLIC_USDT_CONTRACT ?? "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06";
 
 type WdkEvmAccount = {
     getTokenBalance: (tokenAddress: string) => Promise<bigint>;
@@ -12,18 +12,18 @@ type WdkEvmAccount = {
     }) => Promise<{ hash: string }>;
 };
 
-export async function getUsdcBalance(account: WdkEvmAccount): Promise<bigint> {
-    return account.getTokenBalance(USDC_CONTRACT);
+export async function getUsdtBalance(account: WdkEvmAccount): Promise<bigint> {
+    return account.getTokenBalance(USDT_CONTRACT);
 }
 
-export async function sendUsdcPayment(
+export async function sendUsdtPayment(
     account: WdkEvmAccount,
     toAddress: string,
     amount: string // ej. "2.50"
 ): Promise<{ hash: string }> {
     return account.transfer({
         to: toAddress,
-        tokenAddress: USDC_CONTRACT,
+        tokenAddress: USDT_CONTRACT,
         amount,
     });
 }
